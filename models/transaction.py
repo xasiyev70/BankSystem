@@ -6,3 +6,4 @@ class Transaction:
     transactionType: str
     amount: float
     accountNumber: str
+

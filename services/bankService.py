@@ -3,7 +3,8 @@ from payments.payment import *
 
 
 class BankService: 
-    def __init__(self):
+    def __init__(self,name):
+        self.name = name
         self.accounts = []
         self.payments = [CashPayment(), CardPayment()]
 
@@ -14,7 +15,7 @@ class BankService:
 
     def showAllAccounts(self):
         for account in self.accounts:
-            print(account)
+            print(f"Account Number: {account.accountNumber}, Owner: {account.owner}, Balance: {account.balance}, Bank Name: {BankAccount.bankName}")
 
     def deposit(self, accountNumber, amount):
         account = self.findAccount(accountNumber)
